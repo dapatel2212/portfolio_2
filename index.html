@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhairya Patel | AI/ML Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar{display:none}*{scrollbar-width:none}body{font-family:'Inter',sans-serif;background:#000;color:#fff}.font-oswald{font-family:'Oswald',sans-serif}
+        .noise-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background-image:url('https://grainy-gradients.vercel.app/noise.svg');opacity:.15;pointer-events:none;z-index:9999}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes blurIn{from{opacity:0;filter:blur(15px);transform:scale(.95)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+        @keyframes blink{0%,100%{border-color:#3B82F6}50%{border-color:transparent}}
+        @keyframes gradient-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        @keyframes modalIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+        @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+        @keyframes fadeOutDown{to{opacity:0;transform:translateY(20px)}}
+        @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        .animate-fadeInUp{animation:fadeInUp .8s cubic-bezier(.25,.46,.45,.94) both}
+        .animate-blurIn{animation:blurIn 1s cubic-bezier(.25,.46,.45,.94) both}
+        .animate-float{animation:float 6s ease-in-out infinite}
+        .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}.reveal.active{opacity:1;transform:translateY(0)}
+        .reveal-left{opacity:0;transform:translateX(-60px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}.reveal-left.active{opacity:1;transform:translateX(0)}
+        .reveal-right{opacity:0;transform:translateX(60px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}.reveal-right.active{opacity:1;transform:translateX(0)}
+        .typing-text{display:inline-block;overflow:hidden;white-space:nowrap;border-right:3px solid #3B82F6;animation:blink .8s step-end infinite}
+        .gradient-text{background:linear-gradient(135deg,#60A5FA,#818CF8,#C084FC);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradient-shift 4s ease infinite}
+        .skill-bar-fill{transition:width 1.5s cubic-bezier(.25,.46,.45,.94);width:0%}.skill-bar-fill.active{width:var(--fill-width)}
+        .project-card{transition:all .5s cubic-bezier(.25,.46,.45,.94)}.project-card:hover{transform:translateY(-8px);box-shadow:0 25px 50px -12px rgba(0,0,0,.5),0 0 30px rgba(59,130,246,.15)}
+        .project-card:hover .project-image{transform:scale(1.05)}.project-image{transition:transform .7s ease}
+        .glow-blue{box-shadow:0 0 30px rgba(59,130,246,.3)}
+        .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,#3B82F6,#A855F7);transition:width .3s ease}.nav-link:hover::after,.nav-link.active-link::after{width:100%}
+        .photo-frame{position:relative}.photo-frame::before{content:'';position:absolute;inset:-4px;background:linear-gradient(135deg,#3B82F6,#A855F7,#D946EF,#3B82F6);background-size:300% 300%;border-radius:50%;animation:gradient-shift 4s ease infinite;z-index:-1}.photo-frame::after{content:'';position:absolute;inset:-4px;background:linear-gradient(135deg,#3B82F6,#A855F7,#D946EF,#3B82F6);background-size:300% 300%;border-radius:50%;animation:gradient-shift 4s ease infinite;filter:blur(20px);opacity:.5;z-index:-2}
+        .info-box{transition:all .3s ease;cursor:pointer;position:relative;overflow:hidden}.info-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,130,246,.1),rgba(168,85,247,.1));opacity:0;transition:opacity .3s ease}.info-box:hover::before{opacity:1}.info-box:hover{border-color:rgba(59,130,246,.4);transform:translateY(-3px);box-shadow:0 10px 30px rgba(59,130,246,.15)}
+        .social-box{transition:all .3s ease;cursor:pointer;overflow:hidden}.social-box:hover{border-color:rgba(59,130,246,.4);transform:translateY(-2px);box-shadow:0 8px 25px rgba(59,130,246,.12)}
+        .cert-card{transition:all .3s ease;cursor:pointer}.cert-card:hover{background:rgba(255,255,255,.08);transform:translateX(8px);border-color:rgba(255,255,255,.2)}
+        .skill-tag{transition:all .3s ease}.skill-tag:hover{background:rgba(59,130,246,.3);border-color:#3B82F6;transform:translateY(-2px)}
+        .back-to-top{opacity:0;pointer-events:none;transition:all .3s ease}.back-to-top.visible{opacity:1;pointer-events:auto}
+        .toast{animation:fadeInUp .5s ease both}.toast.hide{animation:fadeOutDown .5s ease both}
+        .mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}.mobile-menu.open{transform:translateX(0)}
+        .cursor-glow{position:fixed;width:300px;height:300px;background:radial-gradient(circle,rgba(59,130,246,.06) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease}
+        .cert-modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}.cert-modal-overlay.show{display:flex;animation:overlayIn .3s ease both}
+        .cert-modal-content{animation:modalIn .4s cubic-bezier(.25,.46,.45,.94) both;max-width:620px;width:100%}
+        .cert-pdf-preview{background:#fff;color:#1a1a1a;border-radius:8px;position:relative;overflow:hidden}
+        .cert-pdf-preview .cert-border{position:absolute;inset:12px;border:1.5px solid #0F172A;border-radius:4px;pointer-events:none}
+        .cert-pdf-preview .cert-inner-border{position:absolute;inset:16px;border:.5px solid #94A3B8;border-radius:2px;pointer-events:none}
+        .copied-tooltip{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#22C55E;color:#000;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;white-space:nowrap;animation:fadeInUp .3s ease both;z-index:10}
+        .resume-modal-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+        .resume-modal-overlay.show{display:flex;animation:overlayIn .3s ease both}
+        .resume-modal-bar{animation:slideUp .4s cubic-bezier(.25,.46,.45,.94) both;animation-delay:.15s;opacity:0}
+        .resume-iframe-wrap{animation:modalIn .4s cubic-bezier(.25,.46,.45,.94) both;flex:1;width:100%;max-width:900px;position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#1a1a1a}
+        .resume-iframe-wrap iframe{width:100%;height:100%;border:none}
+    </style>
+    <script>tailwind.config={theme:{extend:{fontFamily:{inter:['Inter','sans-serif'],oswald:['Oswald','sans-serif']}}}}</script>
+</head>
+<body class="font-inter overflow-x-hidden">
+    <div class="noise-overlay"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">
+        <div class="backdrop-blur-xl bg-black/60 border border-white/10 rounded-2xl px-6 py-3 flex items-center justify-between">
+            <a href="#hero" class="font-oswald text-lg font-light tracking-tight"><span class="gradient-text font-medium">Dhairya Patel</span></a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="nav-link text-[13px] font-medium tracking-wide text-gray-400 hover:text-white transition-colors active-link" data-section="hero">Home</a>
+                <a href="#about" class="nav-link text-[13px] font-medium tracking-wide text-gray-400 hover:text-white transition-colors" data-section="about">About</a>
+                <a href="#skills" class="nav-link text-[13px] font-medium tracking-wide text-gray-400 hover:text-white transition-colors" data-section="skills">Skills</a>
+                <a href="#projects" class="nav-link text-[13px] font-medium tracking-wide text-gray-400 hover:text-white transition-colors" data-section="projects">Projects</a>
+                <a href="#education" class="nav-link text-[13px] font-medium tracking-wide text-gray-400 hover:text-white transition-colors" data-section="education">Education</a>
+                <a href="#contact" class="nav-link text-[13px] font-medium tracking-wide text-gray-400 hover:text-white transition-colors" data-section="contact">Contact</a>
+            </div>
+            <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold tracking-tight px-5 py-2.5 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(37,99,235,0.3)]"><i data-lucide="send" class="w-3.5 h-3.5"></i> Hire Me</a>
+            <button id="menuBtn" class="md:hidden text-white p-2"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full z-[60] bg-black/95 backdrop-blur-xl border-l border-white/10 p-8 flex flex-col">
+        <button id="closeMenu" class="self-end mb-8 text-gray-400 hover:text-white transition-colors"><i data-lucide="x" class="w-6 h-6"></i></button>
+        <div class="flex flex-col gap-6">
+            <a href="#hero" class="mobile-link text-lg font-light text-gray-300 hover:text-white transition-colors">Home</a>
+            <a href="#about" class="mobile-link text-lg font-light text-gray-300 hover:text-white transition-colors">About</a>
+            <a href="#skills" class="mobile-link text-lg font-light text-gray-300 hover:text-white transition-colors">Skills</a>
+            <a href="#projects" class="mobile-link text-lg font-light text-gray-300 hover:text-white transition-colors">Projects</a>
+            <a href="#education" class="mobile-link text-lg font-light text-gray-300 hover:text-white transition-colors">Education</a>
+            <a href="#contact" class="mobile-link text-lg font-light text-gray-300 hover:text-white transition-colors">Contact</a>
+        </div>
+    </div>
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-[55] hidden"></div>
+
+    <!-- RESUME MODAL -->
+    <div id="resumeModal" class="resume-modal-overlay">
+        <div class="resume-modal-bar w-full max-w-[900px] flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center"><i data-lucide="file-text" class="w-4 h-4 text-blue-400"></i></div>
+                <div><p class="text-sm font-medium text-white">Dhairya_Patel_Resume.pdf</p><p class="text-[10px] text-gray-500">AI/ML Developer • B.Tech CSE (AI)</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://drive.google.com/uc?export=download&id=1SxbNmirmJrDWhAxEU-rMnh7xsEtb2H0C" download target="_blank" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold tracking-tight px-5 py-2.5 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(37,99,235,0.3)]"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF</a>
+                <button onclick="closeResumeModal()" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+        </div>
+        <div class="resume-iframe-wrap"><iframe id="resumeIframe" src="" title="Resume PDF"></iframe></div>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 pb-16 px-4 overflow-hidden">
+        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[150px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[120px] animate-pulse" style="animation-delay:1s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-fuchsia-600/5 rounded-full blur-[150px]"></div>
+        <div class="relative z-10 max-w-5xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            <div class="flex-1 text-center lg:text-left">
+                <div class="animate-fadeInUp" style="animation-delay:.1s;"><span class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-[10px] font-semibold tracking-widest uppercase text-gray-400 mb-6"><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>Available for Opportunities</span></div>
+                <h1 class="animate-fadeInUp font-oswald font-light text-5xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-tight leading-[1.05] mb-4" style="animation-delay:.2s;">Hi, I'm<br><span class="gradient-text font-medium">Dhairya Patel</span></h1>
+                <div class="animate-fadeInUp mb-6" style="animation-delay:.35s;"><p class="text-xl sm:text-2xl font-light text-gray-300"><span id="typingText" class="typing-text"></span></p></div>
+                <p class="animate-fadeInUp text-sm sm:text-base font-light text-gray-500 leading-relaxed max-w-lg mx-auto lg:mx-0 mb-8" style="animation-delay:.5s;">CSE-AI undergraduate building end-to-end AI/ML systems — from LLM-powered applications and RAG pipelines to full-stack platforms that solve real-world problems.</p>
+                <div class="animate-fadeInUp flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-8" style="animation-delay:.6s;">
+                    <a href="#projects" class="group inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold tracking-tight px-7 py-3.5 rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(37,99,235,0.4)]">View My Work<i data-lucide="arrow-down-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i></a>
+                    <button onclick="openResumeModal()" class="group inline-flex items-center gap-2 border border-white/20 hover:border-white/40 text-white text-sm font-semibold tracking-tight px-7 py-3.5 rounded-xl transition-all duration-300 hover:scale-105 hover:bg-white/5"><i data-lucide="file-text" class="w-4 h-4"></i> View Resume</button>
+                </div>
+                <div class="animate-fadeInUp grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg mx-auto lg:mx-0" style="animation-delay:.7s;">
+                    <div class="info-box bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center" onclick="window.open('https://github.com/dapatel2212','_blank')"><svg class="w-5 h-5 mx-auto mb-1.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-500">GitHub</p></div>
+                    <div class="info-box bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center" onclick="window.open('https://www.linkedin.com/in/dapatel-32710622h/','_blank')"><svg class="w-5 h-5 mx-auto mb-1.5 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-500">LinkedIn</p></div>
+                    <div class="info-box bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center relative" onclick="copyToClipboard('dapatel221206@gmail.com', this)"><svg class="w-5 h-5 mx-auto mb-1.5 text-[#EA4335]" viewBox="0 0 24 24" fill="none"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z" fill="currentColor"/></svg><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-500">Gmail</p></div>
+                    <div class="info-box bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center relative" onclick="copyToClipboard('9376846867', this)"><i data-lucide="phone" class="w-5 h-5 mx-auto mb-1.5 text-green-400"></i><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-500">Phone</p></div>
+                </div>
+            </div>
+            <div class="animate-blurIn flex-shrink-0" style="animation-delay:.4s;">
+                <div class="relative">
+                    <div class="photo-frame w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden"><img src="https://res.cloudinary.com/dfjwqbth9/image/upload/v1787390894/Gemini_Generated_Image_611xl5611xl5611x.png" alt="Dhairya Patel" class="w-full h-full object-cover rounded-full"></div>
+                    <div class="absolute -top-4 -right-4 bg-black/80 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-2.5 animate-float"><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-500">CGPA</p><p class="text-xl font-oswald font-medium text-blue-400">9.2<span class="text-sm text-gray-500">/10</span></p></div>
+                    <div class="absolute -bottom-4 -left-4 bg-black/80 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-2.5 animate-float" style="animation-delay:2s;"><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-500">Projects</p><p class="text-xl font-oswald font-medium text-purple-400">5+</p></div>
+                    <div class="absolute top-1/2 -right-10 bg-black/80 backdrop-blur-md border border-white/10 rounded-2xl px-3 py-2 animate-float" style="animation-delay:4s;"><i data-lucide="brain" class="w-5 h-5 text-fuchsia-400"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fadeInUp" style="animation-delay:1s;"><a href="#about" class="flex flex-col items-center gap-2 text-gray-600 hover:text-gray-400 transition-colors"><span class="text-[10px] font-semibold tracking-widest uppercase">Scroll</span><div class="w-5 h-8 border border-white/20 rounded-full flex justify-center pt-1.5"><div class="w-1 h-2 bg-blue-500 rounded-full animate-bounce"></div></div></a></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative py-24 px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal text-center mb-16"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-blue-400 mb-3 block">Get to Know Me</span><h2 class="font-oswald font-light text-4xl sm:text-5xl tracking-tight">About <span class="gradient-text">Me</span></h2></div>
+            <div class="grid lg:grid-cols-5 gap-12 items-start">
+                <div class="lg:col-span-3 reveal-left">
+                    <p class="text-gray-400 font-light leading-relaxed mb-6">I'm a <span class="text-white font-medium">CSE-AI undergraduate</span> at Lok Jagruti Kendra University with hands-on experience in <span class="text-blue-400">Python, Machine Learning</span>, and <span class="text-purple-400">Data Analysis</span> through academic and personal projects.</p>
+                    <p class="text-gray-400 font-light leading-relaxed mb-6">Skilled in building end-to-end AI/ML systems, including <span class="text-fuchsia-400">LLM-based applications</span> and <span class="text-fuchsia-400">retrieval-augmented generation (RAG)</span> pipelines. Proficient in exploratory data analysis, model development, and evaluation using Pandas, NumPy, Scikit-learn, Matplotlib, and Seaborn.</p>
+                    <p class="text-gray-400 font-light leading-relaxed mb-8">I also develop full-stack applications using <span class="text-green-400">React.js</span> and <span class="text-green-400">Django</span>, with a strong understanding of SQL, DBMS, Data Structures and Algorithms, and OOP.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="inline-flex items-center gap-1.5 text-xs text-gray-500 bg-white/5 border border-white/10 rounded-lg px-3 py-2"><i data-lucide="map-pin" class="w-3 h-3 text-blue-400"></i> Ahmedabad, India</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs text-gray-500 bg-white/5 border border-white/10 rounded-lg px-3 py-2"><i data-lucide="graduation-cap" class="w-3 h-3 text-purple-400"></i> B.Tech CSE (AI)</span>
+                        <span class="inline-flex items-center gap-1.5 text-xs text-gray-500 bg-white/5 border border-white/10 rounded-lg px-3 py-2"><i data-lucide="languages" class="w-3 h-3 text-fuchsia-400"></i> English, Hindi, Gujarati</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 reveal-right">
+                    <div class="bg-gradient-to-b from-white/[0.05] to-transparent border border-white/10 rounded-2xl p-6 space-y-5">
+                        <h3 class="font-oswald font-light text-lg tracking-tight text-gray-300 mb-4">Quick Stats</h3>
+                        <div class="flex items-center justify-between"><span class="text-sm text-gray-500">CGPA</span><span class="font-oswald text-2xl font-medium text-blue-400">9.2<span class="text-sm text-gray-600">/10</span></span></div><div class="h-px bg-white/10"></div>
+                        <div class="flex items-center justify-between"><span class="text-sm text-gray-500">Projects Built</span><span class="font-oswald text-2xl font-medium text-purple-400">5+</span></div><div class="h-px bg-white/10"></div>
+                        <div class="flex items-center justify-between"><span class="text-sm text-gray-500">Certifications</span><span class="font-oswald text-2xl font-medium text-fuchsia-400">5</span></div><div class="h-px bg-white/10"></div>
+                        <div class="flex items-center justify-between"><span class="text-sm text-gray-500">Tech Stack</span><span class="font-oswald text-2xl font-medium text-green-400">20+</span></div><div class="h-px bg-white/10"></div>
+                        <div class="flex items-center justify-between"><span class="text-sm text-gray-500">Languages</span><span class="font-oswald text-2xl font-medium text-amber-400">3</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="relative py-24 px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+        <div class="absolute top-1/3 right-0 w-[400px] h-[400px] bg-blue-600/5 rounded-full blur-[120px]"></div>
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal text-center mb-16"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-purple-400 mb-3 block">What I Work With</span><h2 class="font-oswald font-light text-4xl sm:text-5xl tracking-tight">My <span class="gradient-text">Skills</span></h2></div>
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <div class="reveal bg-gradient-to-b from-blue-500/[0.08] to-transparent border border-blue-500/20 rounded-2xl p-6" style="transition-delay:.1s;"><div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center"><i data-lucide="code-2" class="w-5 h-5 text-blue-400"></i></div><h3 class="font-oswald font-light text-lg tracking-tight">Programming Languages</h3></div><div class="flex flex-wrap gap-2"><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Python</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Java</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">C++</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">JavaScript</span></div></div>
+                <div class="reveal bg-gradient-to-b from-purple-500/[0.08] to-transparent border border-purple-500/20 rounded-2xl p-6" style="transition-delay:.2s;"><div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center"><i data-lucide="layers" class="w-5 h-5 text-purple-400"></i></div><h3 class="font-oswald font-light text-lg tracking-tight">Frameworks & Libraries</h3></div><div class="flex flex-wrap gap-2"><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">React.js</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Django</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Node.js</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Express.js</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Pandas</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">NumPy</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Scikit-learn</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Matplotlib</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Seaborn</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">BeautifulSoup</span></div></div>
+                <div class="reveal bg-gradient-to-b from-fuchsia-500/[0.08] to-transparent border border-fuchsia-500/20 rounded-2xl p-6" style="transition-delay:.3s;"><div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 flex items-center justify-center"><i data-lucide="wrench" class="w-5 h-5 text-fuchsia-400"></i></div><h3 class="font-oswald font-light text-lg tracking-tight">Tools & Platforms</h3></div><div class="flex flex-wrap gap-2"><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Git</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">GitHub</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">VS Code</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Postman</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Jupyter</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">PyCharm</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Docker</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Celery</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">Redis</span></div></div>
+                <div class="reveal bg-gradient-to-b from-green-500/[0.08] to-transparent border border-green-500/20 rounded-2xl p-6" style="transition-delay:.4s;"><div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center"><i data-lucide="database" class="w-5 h-5 text-green-400"></i></div><h3 class="font-oswald font-light text-lg tracking-tight">Databases</h3></div><div class="flex flex-wrap gap-2"><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">MySQL</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">MongoDB</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">PostgreSQL</span><span class="skill-tag text-xs bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-gray-300 cursor-default">XAMPP</span></div></div>
+            </div>
+            <div class="reveal max-w-3xl mx-auto space-y-5">
+                <h3 class="font-oswald font-light text-lg tracking-tight text-gray-300 text-center mb-8">Proficiency Levels</h3>
+                <div class="space-y-4">
+                    <div><div class="flex justify-between mb-2"><span class="text-sm text-gray-400">Python & ML/DL</span><span class="text-sm text-blue-400 font-medium">92%</span></div><div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="--fill-width:92%;"></div></div></div>
+                    <div><div class="flex justify-between mb-2"><span class="text-sm text-gray-400">React.js & Frontend</span><span class="text-sm text-purple-400 font-medium">85%</span></div><div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-purple-500 to-purple-400 rounded-full" style="--fill-width:85%;"></div></div></div>
+                    <div><div class="flex justify-between mb-2"><span class="text-sm text-gray-400">Django & Backend</span><span class="text-sm text-fuchsia-400 font-medium">88%</span></div><div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-fuchsia-500 to-fuchsia-400 rounded-full" style="--fill-width:88%;"></div></div></div>
+                    <div><div class="flex justify-between mb-2"><span class="text-sm text-gray-400">Data Analysis & Viz</span><span class="text-sm text-green-400 font-medium">90%</span></div><div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-green-500 to-green-400 rounded-full" style="--fill-width:90%;"></div></div></div>
+                    <div><div class="flex justify-between mb-2"><span class="text-sm text-gray-400">Computer Vision</span><span class="text-sm text-amber-400 font-medium">78%</span></div><div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-amber-500 to-amber-400 rounded-full" style="--fill-width:78%;"></div></div></div>
+                    <div><div class="flex justify-between mb-2"><span class="text-sm text-gray-400">DSA & Problem Solving</span><span class="text-sm text-red-400 font-medium">82%</span></div><div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="skill-bar-fill h-full bg-gradient-to-r from-red-500 to-red-400 rounded-full" style="--fill-width:82%;"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="relative py-24 px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+        <div class="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-purple-600/5 rounded-full blur-[150px]"></div>
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal text-center mb-16"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-fuchsia-400 mb-3 block">What I've Built</span><h2 class="font-oswald font-light text-4xl sm:text-5xl tracking-tight">Featured <span class="gradient-text">Projects</span></h2></div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="reveal project-card bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 rounded-2xl overflow-hidden" style="transition-delay:.1s;"><div class="h-48 overflow-hidden relative"><img src="https://res.cloudinary.com/dfjwqbth9/image/upload/v1787390843/Shiptrack.jpg" alt="ShipTrack AI" class="project-image w-full h-full object-cover opacity-80"><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div><div class="absolute top-4 left-4 flex gap-2"><span class="text-[10px] font-semibold tracking-widest uppercase bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-full px-3 py-1">Lead Developer</span><span class="text-[10px] font-semibold tracking-widest uppercase bg-green-500/20 border border-green-500/30 text-green-400 rounded-full px-3 py-1">Group</span></div></div><div class="p-6"><h3 class="font-oswald font-light text-xl tracking-tight mb-2">ShipTrack AI</h3><p class="text-xs text-gray-500 mb-3">AI-Powered Supply Chain & Shipment Tracking</p><p class="text-sm text-gray-400 font-light leading-relaxed mb-4">Full-stack shipment tracking with ML-based ETA prediction, delay classification, and AI insights using Google Gemini.</p><div class="flex flex-wrap gap-1.5 mb-5"><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Python</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Flask</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">React.js</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Scikit-learn</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Docker</span></div><a href="https://github.com/dapatel2212/Shiptrack-AI" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-blue-400 transition-colors"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a></div></div>
+                <div class="reveal project-card bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 rounded-2xl overflow-hidden" style="transition-delay:.2s;"><div class="h-48 overflow-hidden relative"><img src="https://res.cloudinary.com/dfjwqbth9/image/upload/v1787390844/Multi-Cloud_FinOps_Platform.png" alt="FinOps" class="project-image w-full h-full object-cover opacity-80"><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div><div class="absolute top-4 left-4 flex gap-2"><span class="text-[10px] font-semibold tracking-widest uppercase bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-full px-3 py-1">Lead Developer</span><span class="text-[10px] font-semibold tracking-widest uppercase bg-green-500/20 border border-green-500/30 text-green-400 rounded-full px-3 py-1">Group</span></div></div><div class="p-6"><h3 class="font-oswald font-light text-xl tracking-tight mb-2">Multi-Cloud FinOps Platform</h3><p class="text-xs text-gray-500 mb-3">Cost Intelligence & Anomaly Detection</p><p class="text-sm text-gray-400 font-light leading-relaxed mb-4">Multi-cloud FinOps dashboard for AWS, Azure, GCP with Isolation Forest anomaly detection and Meta Prophet forecasting.</p><div class="flex flex-wrap gap-1.5 mb-5"><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Python</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">FastAPI</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">React.js</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Prophet</span></div><a href="https://github.com/dapatel2212/HACK-HORIZON" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-blue-400 transition-colors"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a></div></div>
+                <div class="reveal project-card bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 rounded-2xl overflow-hidden" style="transition-delay:.3s;"><div class="h-48 overflow-hidden relative"><img src="https://res.cloudinary.com/dfjwqbth9/image/upload/v1787390844/vendorbridge.jpg" alt="VendorBridge" class="project-image w-full h-full object-cover opacity-80"><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div><div class="absolute top-4 left-4 flex gap-2"><span class="text-[10px] font-semibold tracking-widest uppercase bg-purple-500/20 border border-purple-500/30 text-purple-400 rounded-full px-3 py-1">Full-Stack</span><span class="text-[10px] font-semibold tracking-widest uppercase bg-amber-500/20 border border-amber-500/30 text-amber-400 rounded-full px-3 py-1">Individual</span></div></div><div class="p-6"><h3 class="font-oswald font-light text-xl tracking-tight mb-2">VendorBridge ERP</h3><p class="text-xs text-gray-500 mb-3">Procurement & Vendor Management</p><p class="text-sm text-gray-400 font-light leading-relaxed mb-4">Full-stack procurement platform with vendors, RFQs, quotations, approval workflows, POs, invoices, JWT auth and RBAC.</p><div class="flex flex-wrap gap-1.5 mb-5"><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Django</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">DRF</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">React.js</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">PostgreSQL</span></div><a href="https://github.com/dapatel2212/oddo-vendorbridge" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-blue-400 transition-colors"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a></div></div>
+                <div class="reveal project-card bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 rounded-2xl overflow-hidden" style="transition-delay:.4s;"><div class="h-48 overflow-hidden relative"><img src="https://res.cloudinary.com/dfjwqbth9/image/upload/v1787390843/TLDR.jpg" alt="TLDR Learner" class="project-image w-full h-full object-cover opacity-80"><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div><div class="absolute top-4 left-4 flex gap-2"><span class="text-[10px] font-semibold tracking-widest uppercase bg-fuchsia-500/20 border border-fuchsia-500/30 text-fuchsia-400 rounded-full px-3 py-1">AI/ML</span><span class="text-[10px] font-semibold tracking-widest uppercase bg-amber-500/20 border border-amber-500/30 text-amber-400 rounded-full px-3 py-1">Individual</span></div></div><div class="p-6"><h3 class="font-oswald font-light text-xl tracking-tight mb-2">TLDR Learner</h3><p class="text-xs text-gray-500 mb-3">AI-Powered Content Summarization</p><p class="text-sm text-gray-400 font-light leading-relaxed mb-4">Converts YouTube videos and articles into summaries, key points, keywords, and flashcards using Hugging Face DistilBART.</p><div class="flex flex-wrap gap-1.5 mb-5"><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Hugging Face</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">PyTorch</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Django</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">MongoDB</span></div><a href="https://gitlab.com/dapatel2212/tldr-learner" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-orange-400 transition-colors"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"/></svg> View Repository</a></div></div>
+                <div class="reveal project-card bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 rounded-2xl overflow-hidden md:col-span-2" style="transition-delay:.5s;"><div class="grid md:grid-cols-2 h-full"><div class="h-48 md:h-full overflow-hidden relative"><img src="https://res.cloudinary.com/dfjwqbth9/image/upload/v1787390894/civic_lens.jpg" alt="Civic Lens" class="project-image w-full h-full object-cover opacity-80"><div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/80 hidden md:block"></div><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent md:hidden"></div><div class="absolute top-4 left-4 flex gap-2"><span class="text-[10px] font-semibold tracking-widest uppercase bg-green-500/20 border border-green-500/30 text-green-400 rounded-full px-3 py-1">Computer Vision</span><span class="text-[10px] font-semibold tracking-widest uppercase bg-green-500/20 border border-green-500/30 text-green-400 rounded-full px-3 py-1">Group</span></div></div><div class="p-6 md:p-8 flex flex-col justify-center"><h3 class="font-oswald font-light text-2xl tracking-tight mb-2">Civic Lens</h3><p class="text-xs text-gray-500 mb-3">AI-Powered Civic Issue Reporting</p><p class="text-sm text-gray-400 font-light leading-relaxed mb-4">CNN pipeline (MobileNetV2/ResNet18) classifies civic issues from geotagged photos. Duplicate detection via MongoDB geospatial queries + image similarity.</p><div class="flex flex-wrap gap-1.5 mb-5"><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">CNN</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">MobileNetV2</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">ResNet18</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">MongoDB</span><span class="text-[10px] bg-white/5 border border-white/10 rounded-md px-2 py-1 text-gray-500">Leaflet.js</span></div><a href="https://github.com/Tanish1808/Civic-Lens" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-blue-400 transition-colors w-fit"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> View Repository</a></div></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS -->
+    <section id="education" class="relative py-24 px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal text-center mb-16"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-green-400 mb-3 block">My Journey</span><h2 class="font-oswald font-light text-4xl sm:text-5xl tracking-tight">Education & <span class="gradient-text">Certifications</span></h2></div>
+            <div class="reveal max-w-3xl mx-auto mb-16"><div class="relative pl-8 border-l-2 border-blue-500/30"><div class="absolute left-0 top-0 w-4 h-4 -translate-x-[9px] rounded-full bg-blue-500 glow-blue"></div><div class="bg-gradient-to-b from-blue-500/[0.06] to-transparent border border-blue-500/20 rounded-2xl p-6 hover:border-blue-500/40 transition-colors duration-300"><div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 gap-2"><span class="text-[10px] font-semibold tracking-widest uppercase text-blue-400">Sep 2024 — Jun 2028</span><span class="inline-flex items-center gap-1.5 text-xs bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-full px-3 py-1 w-fit"><i data-lucide="star" class="w-3 h-3"></i> CGPA: 9.2/10</span></div><h3 class="font-oswald font-light text-xl tracking-tight mb-1">B.Tech in Computer Science Engineering</h3><p class="text-sm text-purple-400 font-medium mb-3">(Artificial Intelligence)</p><p class="text-sm text-gray-500 flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4"></i> Lok Jagruti Kendra University, Ahmedabad</p></div></div></div>
+            <div class="reveal max-w-3xl mx-auto"><h3 class="font-oswald font-light text-xl tracking-tight text-gray-300 text-center mb-2">Certifications</h3><p class="text-xs text-gray-600 text-center mb-8">Click to view details</p><div class="space-y-3">
+                <div class="cert-card flex items-center gap-4 p-4 rounded-xl border border-white/10" onclick="openCertModal(0)"><div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0"><i data-lucide="shield-check" class="w-5 h-5 text-blue-400"></i></div><div class="flex-1 min-w-0"><p class="text-sm text-white font-medium truncate">Trust and Security with Google Cloud</p><p class="text-xs text-gray-500">Google Cloud • Code: 9993256</p></div><i data-lucide="chevron-right" class="w-4 h-4 text-gray-600 flex-shrink-0"></i></div>
+                <div class="cert-card flex items-center gap-4 p-4 rounded-xl border border-white/10" onclick="openCertModal(1)"><div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center flex-shrink-0"><i data-lucide="bar-chart-3" class="w-5 h-5 text-purple-400"></i></div><div class="flex-1 min-w-0"><p class="text-sm text-white font-medium truncate">Exploratory Data Analysis for Machine Learning</p><p class="text-xs text-gray-500">IBM | Coursera • Jun 2026</p></div><i data-lucide="chevron-right" class="w-4 h-4 text-gray-600 flex-shrink-0"></i></div>
+                <div class="cert-card flex items-center gap-4 p-4 rounded-xl border border-white/10" onclick="openCertModal(2)"><div class="w-10 h-10 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 flex items-center justify-center flex-shrink-0"><i data-lucide="code" class="w-5 h-5 text-fuchsia-400"></i></div><div class="flex-1 min-w-0"><p class="text-sm text-white font-medium truncate">Introduction to Java</p><p class="text-xs text-gray-500">LearnQuest | Coursera • Dec 2024</p></div><i data-lucide="chevron-right" class="w-4 h-4 text-gray-600 flex-shrink-0"></i></div>
+                <div class="cert-card flex items-center gap-4 p-4 rounded-xl border border-white/10" onclick="openCertModal(3)"><div class="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0"><i data-lucide="git-branch" class="w-5 h-5 text-green-400"></i></div><div class="flex-1 min-w-0"><p class="text-sm text-white font-medium truncate">Inheritance and Data Structures in Java</p><p class="text-xs text-gray-500">UPenn | Coursera • Jul 2025</p></div><i data-lucide="chevron-right" class="w-4 h-4 text-gray-600 flex-shrink-0"></i></div>
+                <div class="cert-card flex items-center gap-4 p-4 rounded-xl border border-white/10" onclick="openCertModal(4)"><div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center flex-shrink-0"><i data-lucide="globe" class="w-5 h-5 text-amber-400"></i></div><div class="flex-1 min-w-0"><p class="text-sm text-white font-medium truncate">Introduction to HTML, CSS, & JavaScript</p><p class="text-xs text-gray-500">IBM | Coursera • Dec 2025</p></div><i data-lucide="chevron-right" class="w-4 h-4 text-gray-600 flex-shrink-0"></i></div>
+            </div></div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATE MODAL -->
+    <div id="certModal" class="cert-modal-overlay" onclick="closeCertModal(event)">
+        <div class="cert-modal-content" onclick="event.stopPropagation()">
+            <div class="bg-[#0A0A0A] border border-white/15 rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
+                <div class="flex items-center justify-between p-5 border-b border-white/10"><div class="flex items-center gap-3"><div id="modalIcon" class="w-10 h-10 rounded-xl flex items-center justify-center"></div><div><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-500">Certificate</p><p id="modalIssuer" class="text-xs text-gray-400"></p></div></div><button onclick="closeCertModal()" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/10 transition-all"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+                <div class="p-6 max-h-[75vh] overflow-y-auto">
+                    <div id="certPdfPreview" class="cert-pdf-preview p-8 mb-5"></div>
+                    <div class="grid grid-cols-2 gap-3 mb-5">
+                        <div class="bg-white/[0.03] border border-white/5 rounded-lg p-3"><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-600 mb-1">Issued By</p><p id="modalIssuedBy" class="text-sm text-gray-300"></p></div>
+                        <div class="bg-white/[0.03] border border-white/5 rounded-lg p-3"><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-600 mb-1">Platform</p><p id="modalPlatform" class="text-sm text-gray-300"></p></div>
+                        <div class="bg-white/[0.03] border border-white/5 rounded-lg p-3"><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-600 mb-1">Date</p><p id="modalDate" class="text-sm text-gray-300"></p></div>
+                        <div class="bg-white/[0.03] border border-white/5 rounded-lg p-3"><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-600 mb-1">Certificate ID</p><p id="modalCertId" class="text-sm text-gray-300 font-mono"></p></div>
+                    </div>
+                    <a id="verifyBtn" href="#" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold tracking-tight px-6 py-3.5 rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(37,99,235,0.4)]"><i data-lucide="external-link" class="w-4 h-4"></i><span>Verify Certificate on Coursera</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative py-24 px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+        <div class="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[150px]"></div>
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal text-center mb-16"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-blue-400 mb-3 block">Let's Connect</span><h2 class="font-oswald font-light text-4xl sm:text-5xl tracking-tight mb-4">Get In <span class="gradient-text">Touch</span></h2><p class="text-sm text-gray-500 font-light max-w-md mx-auto">Have a project in mind or want to collaborate? I'd love to hear from you.</p></div>
+            <div class="grid lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2 reveal-left space-y-5">
+                    <a href="mailto:dapatel221206@gmail.com" class="group flex items-center gap-4 p-4 rounded-xl border border-white/10 hover:border-blue-500/30 hover:bg-blue-500/5 transition-all"><div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-500/20"><i data-lucide="mail" class="w-5 h-5 text-blue-400"></i></div><div><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-600 mb-0.5">Email</p><p class="text-sm text-gray-300 group-hover:text-blue-400">dapatel221206@gmail.com</p></div></a>
+                    <a href="tel:+919376846867" class="group flex items-center gap-4 p-4 rounded-xl border border-white/10 hover:border-green-500/30 hover:bg-green-500/5 transition-all"><div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-green-500/20"><i data-lucide="phone" class="w-5 h-5 text-green-400"></i></div><div><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-600 mb-0.5">Phone</p><p class="text-sm text-gray-300 group-hover:text-green-400">+91 93768 46867</p></div></a>
+                    <div class="flex items-center gap-4 p-4 rounded-xl border border-white/10"><div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center flex-shrink-0"><i data-lucide="map-pin" class="w-5 h-5 text-purple-400"></i></div><div><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-600 mb-0.5">Location</p><p class="text-sm text-gray-300">Ahmedabad, Gujarat, India</p></div></div>
+                    <div class="pt-4"><p class="text-[10px] font-semibold tracking-widest uppercase text-gray-600 mb-3">Find me on</p><div class="grid grid-cols-3 gap-2">
+                        <a href="https://github.com/dapatel2212" target="_blank" class="social-box bg-white/[0.04] border border-white/10 rounded-xl p-3 flex flex-col items-center gap-2 text-center"><svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span class="text-[9px] font-semibold tracking-widest uppercase text-gray-500">GitHub</span></a>
+                        <a href="https://www.linkedin.com/in/dapatel-32710622h/" target="_blank" class="social-box bg-white/[0.04] border border-white/10 rounded-xl p-3 flex flex-col items-center gap-2 text-center"><svg class="w-5 h-5 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="text-[9px] font-semibold tracking-widest uppercase text-gray-500">LinkedIn</span></a>
+                        <a href="mailto:dapatel221206@gmail.com" class="social-box bg-white/[0.04] border border-white/10 rounded-xl p-3 flex flex-col items-center gap-2 text-center"><svg class="w-5 h-5 text-[#EA4335]" viewBox="0 0 24 24" fill="currentColor"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg><span class="text-[9px] font-semibold tracking-widest uppercase text-gray-500">Gmail</span></a>
+                    </div></div>
+                </div>
+                <div class="lg:col-span-3 reveal-right">
+                    <form id="contactForm" class="bg-gradient-to-b from-white/[0.04] to-transparent border border-white/10 rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div><label class="text-[10px] font-semibold tracking-widest uppercase text-gray-500 mb-2 block">Your Name *</label><input type="text" name="name" id="nameInput" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all"></div>
+                            <div><label class="text-[10px] font-semibold tracking-widest uppercase text-gray-500 mb-2 block">Your Email *</label><input type="email" name="email" id="emailInput" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all"></div>
+                        </div>
+                        <div><label class="text-[10px] font-semibold tracking-widest uppercase text-gray-500 mb-2 block">Subject</label><input type="text" name="subject" placeholder="What's this about?" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all"></div>
+                        <div><label class="text-[10px] font-semibold tracking-widest uppercase text-gray-500 mb-2 block">Message *</label><textarea name="message" required rows="5" placeholder="Tell me about your project..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/50 focus:bg-blue-500/5 transition-all resize-none"></textarea></div>
+                        <button type="submit" id="submitBtn" class="w-full group inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold tracking-tight px-7 py-3.5 rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(37,99,235,0.4)]"><span id="btnText">Send Message</span><i data-lucide="send" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" id="btnIcon"></i><svg id="btnSpinner" class="hidden w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="opacity-25"></circle><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="opacity-75"></path></svg></button>
+                        <p class="text-[10px] text-gray-600 text-center">By submitting, you agree to be contacted via email.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative border-t border-white/5 py-12 px-4">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <span class="font-oswald text-xl font-light tracking-tight"><span class="gradient-text font-medium">D</span>hairya Patel</span>
+            <div class="flex items-center gap-6"><a href="#hero" class="text-xs text-gray-600 hover:text-gray-400 transition-colors">Home</a><a href="#about" class="text-xs text-gray-600 hover:text-gray-400 transition-colors">About</a><a href="#projects" class="text-xs text-gray-600 hover:text-gray-400 transition-colors">Projects</a><a href="#contact" class="text-xs text-gray-600 hover:text-gray-400 transition-colors">Contact</a></div>
+            <p class="text-xs text-gray-700">© 2025 Dhairya Patel</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="back-to-top fixed bottom-6 right-6 z-50 w-11 h-11 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-blue-500/50 hover:bg-blue-500/10 transition-all"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2"></div>
+
+    <script>
+        lucide.createIcons();
+        const cursorGlow=document.getElementById('cursorGlow');
+        document.addEventListener('mousemove',e=>{cursorGlow.style.left=e.clientX+'px';cursorGlow.style.top=e.clientY+'px'});
+
+        // Typing
+        const tt=["AI/ML Engineer","Full-Stack Developer","Deep Learning Enthusiast","Problem Solver"];
+        let ti=0,ci=0,d=false;const te=document.getElementById('typingText');
+        function tp(){const c=tt[ti];if(d){te.textContent=c.substring(0,ci-1);ci--}else{te.textContent=c.substring(0,ci+1);ci++}let s=d?30:80;if(!d&&ci===c.length){s=2000;d=true}else if(d&&ci===0){d=false;ti=(ti+1)%tt.length;s=500}setTimeout(tp,s)}
+        setTimeout(tp,1000);
+
+        // Rotating Indian placeholders
+        const in_=[{n:'Rahul Sharma',e:'rahul.sharma@gmail.com'},{n:'Priya Patel',e:'priya.patel@outlook.com'},{n:'Arjun Reddy',e:'arjun.reddy@yahoo.in'},{n:'Sneha Gupta',e:'sneha.gupta@gmail.com'},{n:'Vikram Singh',e:'vikram.singh@hotmail.com'},{n:'Ananya Iyer',e:'ananya.iyer@gmail.com'},{n:'Rohan Mehta',e:'rohan.mehta@outlook.com'},{n:'Kavya Nair',e:'kavya.nair@gmail.com'},{n:'Aditya Joshi',e:'aditya.joshi@yahoo.in'},{n:'Ishita Das',e:'ishita.das@gmail.com'},{n:'Karan Malhotra',e:'karan.malhotra@outlook.com'},{n:'Divya Krishnan',e:'divya.krishnan@gmail.com'}];
+        let pi=0;const ni=document.getElementById('nameInput'),ei=document.getElementById('emailInput');
+        function rp(){const c=in_[pi];if(document.activeElement!==ni)ni.placeholder=c.n;if(document.activeElement!==ei)ei.placeholder=c.e;pi=(pi+1)%in_.length}
+        rp();setInterval(rp,3000);
+
+        // Resume Modal
+        function openResumeModal(){document.getElementById('resumeIframe').src='https://drive.google.com/file/d/1SxbNmirmJrDWhAxEU-rMnh7xsEtb2H0C/preview';document.getElementById('resumeModal').classList.add('show');document.body.style.overflow='hidden';lucide.createIcons()}
+        function closeResumeModal(){document.getElementById('resumeModal').classList.remove('show');document.body.style.overflow='';document.getElementById('resumeIframe').src=''}
+        document.getElementById('resumeModal').addEventListener('click',function(e){if(e.target===this)closeResumeModal()});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResumeModal()});
+
+        // Copy
+        function copyToClipboard(t,el){navigator.clipboard.writeText(t).then(()=>{showToast('Copied: '+t,'success');const tip=document.createElement('div');tip.className='copied-tooltip';tip.textContent='Copied!';el.style.position='relative';el.appendChild(tip);setTimeout(()=>tip.remove(),1500)}).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('Copied: '+t,'success')})}
+
+        // Mobile menu
+        const mm=document.getElementById('mobileMenu');
+        function om(){mm.classList.add('open');document.getElementById('menuOverlay').classList.remove('hidden');document.body.style.overflow='hidden'}
+        function cm(){mm.classList.remove('open');document.getElementById('menuOverlay').classList.add('hidden');document.body.style.overflow=''}
+        document.getElementById('menuBtn').addEventListener('click',om);
+        document.getElementById('closeMenu').addEventListener('click',cm);
+        document.getElementById('menuOverlay').addEventListener('click',cm);
+        document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',cm));
+
+        // Scroll reveal
+        const re=document.querySelectorAll('.reveal, .reveal-left, .reveal-right'),sb=document.querySelectorAll('.skill-bar-fill');
+        function cr(){const wh=window.innerHeight;re.forEach(el=>{if(el.getBoundingClientRect().top<wh-80)el.classList.add('active')});sb.forEach(b=>{if(b.getBoundingClientRect().top<wh-50)b.classList.add('active')})}
+        window.addEventListener('scroll',cr);window.addEventListener('load',cr);
+
+        // Active nav
+        const ss=document.querySelectorAll('section[id]'),nl=document.querySelectorAll('.nav-link');
+        function un(){let c='';ss.forEach(s=>{if(window.scrollY>=s.offsetTop-200)c=s.id});nl.forEach(l=>{l.classList.remove('active-link');if(l.dataset.section===c)l.classList.add('active-link')})}
+        window.addEventListener('scroll',un);
+        window.addEventListener('scroll',()=>{document.querySelector('#navbar > div').style.background=window.scrollY>100?'rgba(0,0,0,0.8)':'rgba(0,0,0,0.6)'});
+
+        // Back to top
+        const btt=document.getElementById('backToTop');
+        window.addEventListener('scroll',()=>btt.classList.toggle('visible',window.scrollY>600));
+        btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+        // Toast
+        function showToast(m,t='success'){const c=document.getElementById('toastContainer'),t_=document.createElement('div');const cl={success:'border-green-500/30 bg-green-500/10',error:'border-red-500/30 bg-red-500/10'};const ic={success:'check-circle',error:'x-circle'};const tc={success:'text-green-400',error:'text-red-400'};t_.className=`toast flex items-center gap-3 px-5 py-3.5 rounded-xl border ${cl[t]} backdrop-blur-xl`;t_.innerHTML=`<i data-lucide="${ic[t]}" class="w-5 h-5 ${tc[t]}"></i><span class="text-sm text-white font-medium">${m}</span>`;c.appendChild(t_);lucide.createIcons();setTimeout(()=>{t_.classList.add('hide');setTimeout(()=>t_.remove(),500)},4000)}
+
+        // ===== WEB3FORMS CONTACT FORM =====
+        const cf=document.getElementById('contactForm'),sbtn=document.getElementById('submitBtn'),bt=document.getElementById('btnText'),bi=document.getElementById('btnIcon'),bs=document.getElementById('btnSpinner');
+        cf.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name=this.name.value.trim();
+            const email=this.email.value.trim();
+            const message=this.message.value.trim();
+            if (!name || !email || !message) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+            bt.textContent = 'Sending...';
+            bi.classList.add('hidden');
+            bs.classList.remove('hidden');
+            sbtn.disabled = true;
+            sbtn.style.opacity = '0.7';
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        access_key: '9e95d75f-4837-4be0-b241-be05281e8c1b',
+                        name: name,
+                        email: email,
+                        subject: this.subject.value || 'Portfolio Contact from ' + name,
+                        message: message,
+                        from_name: name
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Message sent successfully! I\'ll get back to you soon.', 'success');
+                    this.reset();
+                } else {
+                    showToast(data.message || 'Something went wrong.', 'error');
+                }
+            } catch {
+                showToast('Network error. Please email me directly.', 'error');
+            } finally {
+                bt.textContent = 'Send Message';
+                bi.classList.remove('hidden');
+                bs.classList.add('hidden');
+                sbtn.disabled = false;
+                sbtn.style.opacity = '1';
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+            });
+        });
+
+        // Certificate Modal
+        const cd=[
+            {title:'Trust and Security with Google Cloud',issuer:'Google Cloud',issuedBy:'Google Cloud',platform:'Google Cloud Skills Boost',date:'24th March 2026',certId:'9993256',verifyUrl:null,type:'google'},
+            {title:'Exploratory Data Analysis for Machine Learning',issuer:'IBM | Coursera',issuedBy:'IBM',platform:'Coursera',date:'Jun 29, 2026',certId:'OTMIPY6HNYHI',verifyUrl:'https://coursera.org/verify/OTMIPY6HNYHI',instructor:'Joseph Santarcangelo, Senior Data Scientist, IBM\nSvitlana Kramar, Data Science Content Developer, Skills Network',authorizedBy:'IBM',type:'coursera'},
+            {title:'Introduction to Java',issuer:'LearnQuest | Coursera',issuedBy:'LearnQuest',platform:'Coursera',date:'Dec 27, 2024',certId:'KMOJXF9Q8LVB',verifyUrl:'https://coursera.org/verify/KMOJXF9Q8LVB',instructor:"LearnQuest's Instructor Network",authorizedBy:'LearnQuest',type:'coursera'},
+            {title:'Inheritance and Data Structures in Java',issuer:'University of Pennsylvania | Coursera',issuedBy:'University of Pennsylvania',platform:'Coursera',date:'Jul 19, 2025',certId:'VA8OA3KXAUR1',verifyUrl:'https://coursera.org/verify/VA8OA3KXAUR1',instructor:'Brandon Krakowsky, Lecturer, School of Engineering and Applied Science',authorizedBy:'University of Pennsylvania',type:'coursera'},
+            {title:'Introduction to HTML, CSS, & JavaScript',issuer:'IBM | Coursera',issuedBy:'IBM',platform:'Coursera',date:'Dec 25, 2025',certId:'IC9VJO6A0JSB',verifyUrl:'https://coursera.org/verify/IC9VJO6A0JSB',instructor:'Michelle Saltoun, Software Developer, IBM\nUpkar Lidder, Senior Software Engineer, SkillUp',authorizedBy:'IBM',type:'coursera'}
+        ];
+
+        function bGC(c){return`<div class="cert-border"></div><div class="cert-inner-border"></div><div class="relative z-10 text-center py-6"><div class="flex items-center justify-center gap-2 mb-6"><svg class="w-8 h-8" viewBox="0 0 87.3 78"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-20.4 35.3c-.8 1.4-1.2 2.95-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.5l5.4 13.8z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-10.1-17.5c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></div><p style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#6B7280;margin-bottom:12px">Google Cloud</p><p style="font-family:'Oswald',sans-serif;font-size:28px;font-weight:400;color:#111827;margin-bottom:8px">Certificate of Completion</p><div style="width:60px;height:1px;background:#D1D5DB;margin:0 auto 16px"></div><p style="font-size:12px;color:#9CA3AF;margin-bottom:4px">This is to certify that</p><p style="font-family:'Oswald',sans-serif;font-size:24px;font-weight:500;color:#1E40AF;margin-bottom:4px">Dhairya Amitkumar Patel</p><p style="font-size:12px;color:#9CA3AF;margin-bottom:4px">has successfully completed</p><p style="font-size:16px;font-weight:600;color:#111827;margin-bottom:16px;max-width:380px;margin-left:auto;margin-right:auto">${c.title}</p><div style="display:flex;justify-content:center;gap:40px;margin-top:20px"><div><p style="font-size:10px;color:#9CA3AF">Date</p><p style="font-size:12px;font-weight:500;color:#374151">${c.date}</p></div><div><p style="font-size:10px;color:#9CA3AF">Certificate Code</p><p style="font-size:12px;font-weight:500;color:#374151;font-family:monospace">${c.certId}</p></div></div></div>`}
+        function bCC(c){const il=c.instructor.split('\n').map(l=>`<p style="font-size:11px;color:#4B5563">${l}</p>`).join('');return`<div class="cert-border"></div><div class="cert-inner-border"></div><div class="relative z-10 py-6 px-4"><div class="flex items-center justify-center gap-2 mb-4"><svg width="28" height="28" viewBox="0 0 1200 1200"><circle cx="600" cy="600" r="550" fill="#0056D2"/><text x="600" y="720" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="500" font-weight="bold">C</text></svg></div><p style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#6B7280;text-align:center;margin-bottom:16px">Coursera</p><div style="text-align:center"><p style="font-size:12px;color:#374151;margin-bottom:2px">Dhairya AmitKumar Patel</p><p style="font-size:12px;color:#374151;margin-bottom:12px">has successfully completed</p><p style="font-size:15px;font-weight:600;color:#111827;margin-bottom:4px;line-height:1.4">${c.title}</p><p style="font-size:11px;color:#6B7280;margin-bottom:16px">an online course authorized by <strong style="color:#374151">${c.authorizedBy}</strong> and offered through <strong style="color:#374151">Coursera</strong></p></div><div style="width:60px;height:1px;background:#D1D5DB;margin:0 auto 16px"></div><div style="text-align:center;margin-bottom:16px"><p style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#9CA3AF;margin-bottom:6px">Taught by</p>${il}</div><div style="display:flex;justify-content:center;gap:40px;margin-top:16px"><div style="text-align:center"><p style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#9CA3AF;margin-bottom:2px">Date</p><p style="font-size:12px;font-weight:500;color:#374151">${c.date}</p></div><div style="text-align:center"><p style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#9CA3AF;margin-bottom:2px">Credential ID</p><p style="font-size:11px;font-weight:500;color:#374151;font-family:monospace">${c.certId}</p></div></div></div>`}
+
+        function openCertModal(i){const c=cd[i],clr=c.type==='google'?'blue':'purple';document.getElementById('modalIcon').className=`w-10 h-10 rounded-xl bg-${clr}-500/10 border border-${clr}-500/20 flex items-center justify-center`;document.getElementById('modalIcon').innerHTML=c.type==='google'?`<svg class="w-5 h-5 text-blue-400" viewBox="0 0 87.3 78"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#60A5FA"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-20.4 35.3c-.8 1.4-1.2 2.95-1.2 4.5h27.5z" fill="#22C55E"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.5l5.4 13.8z" fill="#F87171"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#16A34A"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#60A5FA"/><path d="m73.4 26.5-10.1-17.5c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#FBBF24"/></svg>`:`<svg class="w-5 h-5 text-purple-400" width="20" height="20" viewBox="0 0 1200 1200"><circle cx="600" cy="600" r="550" fill="none" stroke="currentColor" stroke-width="40"/><text x="600" y="720" text-anchor="middle" fill="currentColor" font-family="Georgia,serif" font-size="500" font-weight="bold">C</text></svg>`;document.getElementById('modalIssuer').textContent=c.issuer;document.getElementById('certPdfPreview').innerHTML=c.type==='google'?bGC(c):bCC(c);document.getElementById('modalIssuedBy').textContent=c.issuedBy;document.getElementById('modalPlatform').textContent=c.platform;document.getElementById('modalDate').textContent=c.date;document.getElementById('modalCertId').textContent=c.certId||'N/A';const vb=document.getElementById('verifyBtn');if(c.verifyUrl){vb.href=c.verifyUrl;vb.classList.remove('hidden')}else{vb.classList.add('hidden')}document.getElementById('certModal').classList.add('show');document.body.style.overflow='hidden';lucide.createIcons()}
+        function closeCertModal(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('certModal').classList.remove('show');document.body.style.overflow=''}
+        document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCertModal()});
+    </script>
+</body>
+</html>
